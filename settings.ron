@@ -491,9 +491,9 @@
     scene_settings: {
         "data/scene.rgs": (
             camera_settings: (
-                position: (0.5938237, 0.37158036, -1.1279664),
-                yaw: -3.519998,
-                pitch: 0.5000004,
+                position: (0.27873662, 1.7503383, 2.2278886),
+                yaw: 0.04152085,
+                pitch: -0.13758044,
                 projection: Perspective((
                     fov: 1.3089969,
                     z_near: 0.025,
@@ -502,7 +502,31 @@
             ),
             node_infos: {
                 (
-                    index: 45,
+                    index: 5,
+                    generation: 1,
+                ): (
+                    is_expanded: true,
+                ),
+                (
+                    index: 46,
+                    generation: 1,
+                ): (
+                    is_expanded: true,
+                ),
+                (
+                    index: 47,
+                    generation: 1,
+                ): (
+                    is_expanded: false,
+                ),
+                (
+                    index: 48,
+                    generation: 1,
+                ): (
+                    is_expanded: true,
+                ),
+                (
+                    index: 44,
                     generation: 1,
                 ): (
                     is_expanded: true,
@@ -514,13 +538,37 @@
                     is_expanded: true,
                 ),
                 (
+                    index: 45,
+                    generation: 1,
+                ): (
+                    is_expanded: true,
+                ),
+                (
+                    index: 4,
+                    generation: 1,
+                ): (
+                    is_expanded: true,
+                ),
+                (
                     index: 1,
                     generation: 1,
                 ): (
                     is_expanded: true,
                 ),
                 (
-                    index: 44,
+                    index: 3,
+                    generation: 1,
+                ): (
+                    is_expanded: true,
+                ),
+                (
+                    index: 2,
+                    generation: 1,
+                ): (
+                    is_expanded: true,
+                ),
+                (
+                    index: 6,
                     generation: 1,
                 ): (
                     is_expanded: true,
@@ -534,9 +582,9 @@
         ],
     ),
     windows: (
-        window_position: (-8.0, -8.0),
-        window_size: (3440.0, 1369.0),
-        window_maximized: true,
+        window_position: (246.0, 220.0),
+        window_size: (3440.0, 938.0),
+        window_maximized: false,
         layout: None,
     ),
 )
