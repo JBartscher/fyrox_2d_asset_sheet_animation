@@ -24,7 +24,7 @@ Each image contains the complete _Entity_ that should be animated. The animation
 
 An asset-sheet-based animation uses multiple smaller components that are animated via their basic component attributes: _Position_, _Rotation_, and _Scaling/Skewing_. Combining multiple components allows for complex and visually appealing animations. For each attribute, keyframes are set, and the animation interpolates the attribute state over time.
 
-![asset sheet](./asset_sheet.png)
+![asset sheet](./doc/asset_sheet.png)
 
 ### Disadvantages
 
@@ -49,6 +49,7 @@ An asset-sheet-based animation uses multiple smaller components that are animate
 Use individual, hand-drawn images of limbs, torso, and head in different directions (side, up, down). Create animations for **Walk** and **Idle** states. Use the fyrox animation player.
 
 ![skitze](./Skitze.png)
+
 ### Ticket Ideas
 
 #### Set up animation of torso, head, and feet for asset-based animation

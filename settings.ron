@@ -491,9 +491,9 @@
     scene_settings: {
         "data/scene.rgs": (
             camera_settings: (
-                position: (0.27873662, 1.7503383, 2.2278886),
-                yaw: 0.04152085,
-                pitch: -0.13758044,
+                position: (-0.58944917, 1.0577775, 2.1928115),
+                yaw: -0.07601536,
+                pitch: -0.05176117,
                 projection: Perspective((
                     fov: 1.3089969,
                     z_near: 0.025,
@@ -502,43 +502,7 @@
             ),
             node_infos: {
                 (
-                    index: 5,
-                    generation: 1,
-                ): (
-                    is_expanded: true,
-                ),
-                (
-                    index: 46,
-                    generation: 1,
-                ): (
-                    is_expanded: true,
-                ),
-                (
-                    index: 47,
-                    generation: 1,
-                ): (
-                    is_expanded: false,
-                ),
-                (
-                    index: 48,
-                    generation: 1,
-                ): (
-                    is_expanded: true,
-                ),
-                (
-                    index: 44,
-                    generation: 1,
-                ): (
-                    is_expanded: true,
-                ),
-                (
                     index: 0,
-                    generation: 1,
-                ): (
-                    is_expanded: true,
-                ),
-                (
-                    index: 45,
                     generation: 1,
                 ): (
                     is_expanded: true,
@@ -550,7 +514,31 @@
                     is_expanded: true,
                 ),
                 (
-                    index: 1,
+                    index: 6,
+                    generation: 1,
+                ): (
+                    is_expanded: true,
+                ),
+                (
+                    index: 47,
+                    generation: 1,
+                ): (
+                    is_expanded: false,
+                ),
+                (
+                    index: 46,
+                    generation: 1,
+                ): (
+                    is_expanded: true,
+                ),
+                (
+                    index: 44,
+                    generation: 1,
+                ): (
+                    is_expanded: true,
+                ),
+                (
+                    index: 7,
                     generation: 1,
                 ): (
                     is_expanded: true,
@@ -562,13 +550,31 @@
                     is_expanded: true,
                 ),
                 (
+                    index: 1,
+                    generation: 1,
+                ): (
+                    is_expanded: true,
+                ),
+                (
+                    index: 48,
+                    generation: 1,
+                ): (
+                    is_expanded: true,
+                ),
+                (
+                    index: 45,
+                    generation: 1,
+                ): (
+                    is_expanded: true,
+                ),
+                (
                     index: 2,
                     generation: 1,
                 ): (
                     is_expanded: true,
                 ),
                 (
-                    index: 6,
+                    index: 5,
                     generation: 1,
                 ): (
                     is_expanded: true,
@@ -582,8 +588,8 @@
         ],
     ),
     windows: (
-        window_position: (246.0, 220.0),
-        window_size: (3440.0, 938.0),
+        window_position: (-1.0, 31.0),
+        window_size: (1721.0, 1288.0),
         window_maximized: false,
         layout: None,
     ),
