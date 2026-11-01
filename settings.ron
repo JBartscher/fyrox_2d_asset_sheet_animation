@@ -1,6 +1,7 @@
 (
     selection: (
         ignore_back_faces: false,
+        hull_less_object_selection_radius: 0.33,
         track_selection: true,
     ),
     graphics: (
@@ -28,13 +29,21 @@
             light_scatter_enabled: true,
             fxaa: true,
             use_parallax_mapping: true,
-            use_bloom: true,
             use_occlusion_culling: false,
             use_light_occlusion_culling: false,
+            hdr_settings: (
+                use_hdr: true,
+                luminance_calculation_method: DownSampling,
+                bloom_settings: (
+                    use_bloom: true,
+                    threshold: 1.01,
+                ),
+            ),
         ),
         z_near: 0.025,
         z_far: 128.0,
         draw_grid: true,
+        gizmo_scale: 1.0,
     ),
     build: (
         selected_profile: 0,
@@ -177,10 +186,21 @@
                 ),
             ),
         ],
+        pc_build_targets: [
+            "default",
+        ],
+        wasm_build_targets: [
+            "wasm32-unknown-unknown",
+        ],
+        android_build_targets: [
+            "armv7-linux-androideabi",
+            "aarch64-linux-android",
+        ],
     ),
     general: (
         show_node_removal_dialog: true,
         suspend_unfocused_editor: true,
+        keep_editor_active: false,
         script_editor: SystemDefault,
         max_history_entries: 512,
         generate_previews: true,
@@ -214,26 +234,28 @@
     ),
     camera: (
         speed: 10.0,
+        sensitivity: 1.0,
         zoom_speed: 0.5,
         zoom_range: (
             start: 0.0,
             end: 100.0,
         ),
+        exposure: Manual(1.0),
     ),
     navmesh: (
         draw_all: true,
         vertex_radius: 0.2,
     ),
     key_bindings: (
-        move_forward: Some(KeyW),
-        move_back: Some(KeyS),
-        move_left: Some(KeyA),
-        move_right: Some(KeyD),
-        move_up: Some(KeyE),
-        move_down: Some(KeyQ),
-        speed_up: Some(ControlLeft),
-        slow_down: Some(ShiftLeft),
-        undo: Some(
+        move_forward: r#Some(KeyW),
+        move_back: r#Some(KeyS),
+        move_left: r#Some(KeyA),
+        move_right: r#Some(KeyD),
+        move_up: r#Some(KeyE),
+        move_down: r#Some(KeyQ),
+        speed_up: r#Some(ControlLeft),
+        slow_down: r#Some(ShiftLeft),
+        undo: r#Some(
             code: KeyZ,
             modifiers: (
                 alt: false,
@@ -242,7 +264,7 @@
                 system: false,
             ),
         ),
-        redo: Some(
+        redo: r#Some(
             code: KeyY,
             modifiers: (
                 alt: false,
@@ -251,7 +273,7 @@
                 system: false,
             ),
         ),
-        enable_select_mode: Some(
+        enable_select_mode: r#Some(
             code: Digit1,
             modifiers: (
                 alt: false,
@@ -260,7 +282,7 @@
                 system: false,
             ),
         ),
-        enable_move_mode: Some(
+        enable_move_mode: r#Some(
             code: Digit2,
             modifiers: (
                 alt: false,
@@ -269,7 +291,7 @@
                 system: false,
             ),
         ),
-        enable_rotate_mode: Some(
+        enable_rotate_mode: r#Some(
             code: Digit3,
             modifiers: (
                 alt: false,
@@ -278,7 +300,7 @@
                 system: false,
             ),
         ),
-        enable_scale_mode: Some(
+        enable_scale_mode: r#Some(
             code: Digit4,
             modifiers: (
                 alt: false,
@@ -287,7 +309,7 @@
                 system: false,
             ),
         ),
-        enable_navmesh_mode: Some(
+        enable_navmesh_mode: r#Some(
             code: Digit5,
             modifiers: (
                 alt: false,
@@ -296,7 +318,7 @@
                 system: false,
             ),
         ),
-        enable_terrain_mode: Some(
+        enable_terrain_mode: r#Some(
             code: Digit6,
             modifiers: (
                 alt: false,
@@ -305,7 +327,7 @@
                 system: false,
             ),
         ),
-        save_scene: Some(
+        save_scene: r#Some(
             code: KeyS,
             modifiers: (
                 alt: false,
@@ -314,7 +336,7 @@
                 system: false,
             ),
         ),
-        save_scene_as: Some(
+        save_scene_as: r#Some(
             code: KeyS,
             modifiers: (
                 alt: false,
@@ -323,7 +345,7 @@
                 system: false,
             ),
         ),
-        save_all_scenes: Some(
+        save_all_scenes: r#Some(
             code: KeyS,
             modifiers: (
                 alt: true,
@@ -332,7 +354,7 @@
                 system: false,
             ),
         ),
-        load_scene: Some(
+        load_scene: r#Some(
             code: KeyL,
             modifiers: (
                 alt: false,
@@ -341,7 +363,7 @@
                 system: false,
             ),
         ),
-        copy_selection: Some(
+        copy_selection: r#Some(
             code: KeyC,
             modifiers: (
                 alt: false,
@@ -350,7 +372,7 @@
                 system: false,
             ),
         ),
-        paste: Some(
+        paste: r#Some(
             code: KeyV,
             modifiers: (
                 alt: false,
@@ -359,7 +381,7 @@
                 system: false,
             ),
         ),
-        new_scene: Some(
+        new_scene: r#Some(
             code: KeyN,
             modifiers: (
                 alt: false,
@@ -368,7 +390,7 @@
                 system: false,
             ),
         ),
-        close_scene: Some(
+        close_scene: r#Some(
             code: KeyQ,
             modifiers: (
                 alt: false,
@@ -377,7 +399,7 @@
                 system: false,
             ),
         ),
-        remove_selection: Some(
+        remove_selection: r#Some(
             code: Delete,
             modifiers: (
                 alt: false,
@@ -386,7 +408,7 @@
                 system: false,
             ),
         ),
-        focus: Some(
+        focus: r#Some(
             code: KeyF,
             modifiers: (
                 alt: false,
@@ -396,7 +418,7 @@
             ),
         ),
         terrain_key_bindings: (
-            modify_height_map_mode: Some(
+            modify_height_map_mode: r#Some(
                 code: F1,
                 modifiers: (
                     alt: false,
@@ -405,7 +427,7 @@
                     system: false,
                 ),
             ),
-            draw_on_mask_mode: Some(
+            draw_on_mask_mode: r#Some(
                 code: F2,
                 modifiers: (
                     alt: false,
@@ -414,7 +436,7 @@
                     system: false,
                 ),
             ),
-            flatten_slopes_mode: Some(
+            flatten_slopes_mode: r#Some(
                 code: F3,
                 modifiers: (
                     alt: false,
@@ -423,7 +445,7 @@
                     system: false,
                 ),
             ),
-            increase_brush_size: Some(
+            increase_brush_size: r#Some(
                 code: BracketRight,
                 modifiers: (
                     alt: false,
@@ -432,7 +454,7 @@
                     system: false,
                 ),
             ),
-            decrease_brush_size: Some(
+            decrease_brush_size: r#Some(
                 code: BracketLeft,
                 modifiers: (
                     alt: false,
@@ -441,7 +463,7 @@
                     system: false,
                 ),
             ),
-            increase_brush_opacity: Some(
+            increase_brush_opacity: r#Some(
                 code: Period,
                 modifiers: (
                     alt: false,
@@ -450,7 +472,7 @@
                     system: false,
                 ),
             ),
-            decrease_brush_opacity: Some(
+            decrease_brush_opacity: r#Some(
                 code: Comma,
                 modifiers: (
                     alt: false,
@@ -459,7 +481,7 @@
                     system: false,
                 ),
             ),
-            prev_layer: Some(
+            prev_layer: r#Some(
                 code: Semicolon,
                 modifiers: (
                     alt: false,
@@ -468,7 +490,7 @@
                     system: false,
                 ),
             ),
-            next_layer: Some(
+            next_layer: r#Some(
                 code: Quote,
                 modifiers: (
                     alt: false,
@@ -478,7 +500,7 @@
                 ),
             ),
         ),
-        run_game: Some(
+        run_game: r#Some(
             code: F5,
             modifiers: (
                 alt: false,
@@ -488,12 +510,17 @@
             ),
         ),
     ),
+    log: (
+        log_info: true,
+        log_warning: true,
+        log_error: true,
+    ),
     scene_settings: {
-        "data/scene.rgs": (
+        "data/gizmos.rgs": (
             camera_settings: (
-                position: (-0.58944917, 1.0577775, 2.1928115),
-                yaw: -0.07601536,
-                pitch: -0.05176117,
+                position: (-0.04597065, 0.82712704, -0.005765915),
+                yaw: -0.017695313,
+                pitch: 0.057656266,
                 projection: Perspective((
                     fov: 1.3089969,
                     z_near: 0.025,
@@ -507,8 +534,22 @@
                 ): (
                     is_expanded: true,
                 ),
+            },
+        ),
+        "data/UI/gizmo.ui": (
+            camera_settings: (
+                position: (0.0, 1.0, 0.0),
+                yaw: 0.0,
+                pitch: 0.0,
+                projection: Perspective((
+                    fov: 1.3089969,
+                    z_near: 0.025,
+                    z_far: 2048.0,
+                )),
+            ),
+            node_infos: {
                 (
-                    index: 4,
+                    index: 14,
                     generation: 1,
                 ): (
                     is_expanded: true,
@@ -520,19 +561,31 @@
                     is_expanded: true,
                 ),
                 (
-                    index: 47,
-                    generation: 1,
-                ): (
-                    is_expanded: false,
-                ),
-                (
-                    index: 46,
+                    index: 15,
                     generation: 1,
                 ): (
                     is_expanded: true,
                 ),
                 (
-                    index: 44,
+                    index: 13,
+                    generation: 1,
+                ): (
+                    is_expanded: true,
+                ),
+                (
+                    index: 0,
+                    generation: 1,
+                ): (
+                    is_expanded: true,
+                ),
+                (
+                    index: 12,
+                    generation: 1,
+                ): (
+                    is_expanded: true,
+                ),
+                (
+                    index: 8,
                     generation: 1,
                 ): (
                     is_expanded: true,
@@ -544,38 +597,52 @@
                     is_expanded: true,
                 ),
                 (
-                    index: 3,
+                    index: 10,
+                    generation: 1,
+                ): (
+                    is_expanded: true,
+                ),
+            },
+        ),
+        "data/main.rgs": (
+            camera_settings: (
+                position: (-0.22795081, 1.2825484, 0.014698505),
+                yaw: 0.4980464,
+                pitch: 0.6059369,
+                projection: Perspective((
+                    fov: 1.3089969,
+                    z_near: 0.025,
+                    z_far: 128.0,
+                )),
+            ),
+            node_infos: {
+                (
+                    index: 43,
                     generation: 1,
                 ): (
                     is_expanded: true,
                 ),
                 (
-                    index: 1,
+                    index: 0,
                     generation: 1,
                 ): (
                     is_expanded: true,
                 ),
                 (
-                    index: 48,
+                    index: 42,
+                    generation: 1,
+                ): (
+                    is_expanded: true,
+                ),
+                (
+                    index: 44,
                     generation: 1,
                 ): (
                     is_expanded: true,
                 ),
                 (
                     index: 45,
-                    generation: 1,
-                ): (
-                    is_expanded: true,
-                ),
-                (
-                    index: 2,
-                    generation: 1,
-                ): (
-                    is_expanded: true,
-                ),
-                (
-                    index: 5,
-                    generation: 1,
+                    generation: 2,
                 ): (
                     is_expanded: true,
                 ),
@@ -584,12 +651,14 @@
     },
     recent: (
         scenes: [
-            "data/scene.rgs",
+            "data/UI/gizmo.ui",
+            "data/gizmos.rgs",
+            "data/main.rgs",
         ],
     ),
     windows: (
-        window_position: (-1.0, 31.0),
-        window_size: (1721.0, 1288.0),
+        window_position: (0.0, 30.0),
+        window_size: (2404.0, 1284.0),
         window_maximized: false,
         layout: None,
     ),

@@ -3,12 +3,13 @@
 members = ["editor", "executor", "game", "game-dylib"]
 resolver = "2"
 
-[workspace.dependencies.fyrox]
-version = " 1.0.1"
-default-features = false
-[workspace.dependencies.fyroxed_base]
-version = " 1.0.1"
-default-features = false
+[workspace.dependencies]
+fyrox= " 1.0.1"
+fyroxed_base= " 1.0.1"
+
+[workspace.dependencies.strum]
+version = "0.28.0"
+features = ["derive"]
 
 # Separate build profiles for hot reloading. These profiles ensures that build artifacts for
 # hot reloading will be placed into their own folders and does not interfere with standard (static)

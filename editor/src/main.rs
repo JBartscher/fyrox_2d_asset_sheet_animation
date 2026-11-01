@@ -2,16 +2,17 @@
 use fyroxed_base::{fyrox::event_loop::EventLoop, Editor, StartupData, fyrox::core::log::Log};
 
 fn main() {
-    Log::set_file_name("asset_animation_test.log");
+    Log::set_file_name("game.log");
 
     let event_loop = EventLoop::new().unwrap();
     let mut editor = Editor::new(
         Some(StartupData {
             working_directory: Default::default(),
-            scenes: vec!["data/scene.rgs".into()],
+            scenes: vec!["data/main.rgs".into()],
+            named_objects: false
         }),
     );
-    
+
      // Dynamic linking with hot reloading.
     #[cfg(feature = "dylib")]
     {
@@ -30,6 +31,6 @@ fn main() {
         use asset_animation_test::Game;
         editor.add_game_plugin(Game::default());
     }
-    
+
     editor.run(event_loop)
 }
